@@ -9,7 +9,7 @@ export function SectionShell({ id, title, eyebrow, children }) {
                 {eyebrow}
               </div>
             ) : null}
-            <h2 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">{title}</h2>
+            <h1 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">{title}</h1>
           </div>
         </div>
 

@@ -54,7 +54,7 @@ export function Navbar({
             <button
               type="button"
               className="inline-flex h-10 w-10 items-center justify-center rounded-xl border transition hover:bg-black/5 dark:hover:bg-white/10"
-              style={{ 
+              style={{
                 borderColor: "hsl(var(--border))",
                 background: "linear-gradient(45deg, #ff0000, #ff7f00, #ffff00, #00ff00, #0000ff, #4b0082, #8b00ff)",
                 backgroundSize: "200% 200%",
@@ -62,7 +62,7 @@ export function Navbar({
               aria-label="Change theme color"
               onClick={nextColor}
             >
-              <Palette className="h-5 w-5 text-white mix-blend-difference" />
+              <Palette className="h-5 w-5 text-white mix-blend-difference" aria-hidden="true" />
             </button>
             <button
               type="button"
@@ -71,7 +71,11 @@ export function Navbar({
               aria-label={isMuted ? "Unmute" : "Mute"}
               onClick={onToggleMute}
             >
-              {isMuted ? <VolumeX className="h-5 w-5" /> : <Volume2 className="h-5 w-5" />}
+              {isMuted ? (
+                <VolumeX className="h-5 w-5" aria-hidden="true" />
+              ) : (
+                <Volume2 className="h-5 w-5" aria-hidden="true" />
+              )}
             </button>
             <ThemeToggle isDark={isDark} onToggle={onToggleTheme} />
             <button
@@ -79,14 +83,17 @@ export function Navbar({
               className="inline-flex h-10 w-10 items-center justify-center rounded-xl border transition hover:bg-black/5 dark:hover:bg-white/10 md:hidden"
               style={{ borderColor: "hsl(var(--border))" }}
               aria-label={open ? "Close menu" : "Open menu"}
+              aria-expanded={open}
+              aria-controls="mobile-nav-menu"
               onClick={() => setOpen((v) => !v)}
             >
-              {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+              {open ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
             </button>
           </div>
         </div>
 
         <div
+          id="mobile-nav-menu"
           className={cn(
             "overflow-hidden transition-[max-height] md:hidden",
             open ? "max-h-96" : "max-h-0",

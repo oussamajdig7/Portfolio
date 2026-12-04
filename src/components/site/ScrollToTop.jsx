@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { m, AnimatePresence, useReducedMotion } from "framer-motion";
 import { ArrowUp } from "lucide-react";
 
 export function ScrollToTop() {
@@ -16,7 +16,7 @@ export function ScrollToTop() {
   return (
     <AnimatePresence>
       {show ? (
-        <motion.button
+        <m.button
           type="button"
           className="fixed bottom-6 right-6 z-50 inline-flex h-11 w-11 items-center justify-center rounded-2xl border bg-white/70 shadow-sm backdrop-blur transition hover:shadow-md dark:bg-white/5"
           style={{ borderColor: "hsl(var(--border))" }}
@@ -27,8 +27,8 @@ export function ScrollToTop() {
           exit={reduce ? { opacity: 0 } : { opacity: 0, y: 10 }}
           transition={{ duration: 0.2 }}
         >
-          <ArrowUp className="h-5 w-5" />
-        </motion.button>
+          <ArrowUp className="h-5 w-5" aria-hidden="true" />
+        </m.button>
       ) : null}
     </AnimatePresence>
   );

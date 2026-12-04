@@ -1,4 +1,4 @@
-import { motion, useReducedMotion } from "framer-motion";
+import { m, useReducedMotion } from "framer-motion";
 
 export function LoadingScreen({ label }) {
   const reduce = useReducedMotion();
@@ -6,7 +6,7 @@ export function LoadingScreen({ label }) {
   return (
     <div className="fixed inset-0 z-[60] grid place-items-center bg-[hsl(var(--bg))]">
       <div className="flex flex-col items-center gap-4">
-        <motion.div
+        <m.div
           className="h-12 w-12 rounded-2xl border"
           style={{ borderColor: "hsl(var(--border))" }}
           animate={

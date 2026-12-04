@@ -1,5 +1,4 @@
 import { useRef, useEffect, useState } from "react";
-import { motion } from "framer-motion";
 import { useTheme } from "@/hooks/useTheme";
 
 export function ScratchReveal({ src, alt, className }) {
@@ -16,20 +15,17 @@ export function ScratchReveal({ src, alt, className }) {
     const container = containerRef.current;
 
     const initCanvas = () => {
-      // Use offsetWidth/Height for more accurate sizing in some scenarios
       const width = container.offsetWidth;
       const height = container.offsetHeight;
-      
+
       if (width === 0 || height === 0) return;
 
       canvas.width = width;
       canvas.height = height;
 
-      // Use theme colors for the cover
       ctx.fillStyle = isDark ? "#121212" : "#f0f0f0";
       ctx.fillRect(0, 0, width, height);
-      
-      // Optional: Add some subtle dots pattern to the cover
+
       ctx.fillStyle = isDark ? "rgba(255,255,255,0.05)" : "rgba(0,0,0,0.05)";
       for (let i = 0; i < width; i += 10) {
         for (let j = 0; j < height; j += 10) {
@@ -47,10 +43,8 @@ export function ScratchReveal({ src, alt, className }) {
       setIsInitialized(true);
     };
 
-    // Initial call
     initCanvas();
 
-    // Use ResizeObserver for better reactivity to container size changes
     const observer = new ResizeObserver(() => {
       initCanvas();
     });
@@ -90,14 +84,14 @@ export function ScratchReveal({ src, alt, className }) {
 
   return (
     <div ref={containerRef} className={`relative overflow-hidden ${className}`}>
-      {/* The Actual Image underneath */}
       <img
         src={src}
         alt={alt}
+        loading="lazy"
+        decoding="async"
         className="h-full w-full object-cover"
       />
 
-      {/* The Canvas Cover */}
       <canvas
         ref={canvasRef}
         className="absolute inset-0 cursor-crosshair touch-none"

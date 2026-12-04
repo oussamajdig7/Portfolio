@@ -1,10 +1,10 @@
-import { motion, AnimatePresence } from "framer-motion";
+import { useState } from "react";
+import { m, AnimatePresence } from "framer-motion";
 import { ExternalLink, Github } from "lucide-react";
 import { MotionReveal } from "@/components/motion/MotionReveal";
 import { SectionShell } from "@/components/site/SectionShell";
 import { portfolio } from "@/data/portfolio";
 import { cn } from "@/lib/utils";
-import { useState } from "react";
 
 function TechBadge({ label }) {
   return (
@@ -19,32 +19,44 @@ function TechBadge({ label }) {
 
 function ProjectCard({ project, onHoverImage }) {
   return (
-    <motion.article
-      whileHover={{ 
+    <m.article
+      whileHover={{
         y: -10,
-        transition: { type: "spring", stiffness: 400, damping: 10 }
+        transition: { type: "spring", stiffness: 400, damping: 10 },
       }}
       className="surface group overflow-hidden flex flex-col h-full transition-shadow hover:shadow-2xl hover:shadow-[hsl(var(--accent))]/10"
       style={{
-        perspective: "1000px"
+        perspective: "1000px",
       }}
     >
-      <div 
+      <div
         className="relative overflow-hidden cursor-zoom-in"
-        onMouseEnter={() => onHoverImage(project.imageSrc)}
+        onMouseEnter={() =>
+          onHoverImage({
+            src: project.imageSrc,
+            alt: `${project.title} preview`,
+            width: project.fullWidth,
+            height: project.fullHeight,
+          })
+        }
         onMouseLeave={() => onHoverImage(null)}
       >
-        <motion.div
+        <m.div
           whileHover={{ scale: 1.1 }}
           transition={{ duration: 0.6, ease: [0.33, 1, 0.68, 1] }}
         >
           <img
-            src={project.imageSrc}
+            src={project.imageCardSrc}
+            srcSet={`${project.imageCardSrc} 640w, ${project.imageSrc} 1280w`}
+            sizes="(max-width: 767px) calc(100vw - 3rem), (max-width: 1279px) 45vw, 380px"
             alt={`${project.title} cover`}
-            className="h-44 w-full object-cover sm:h-52"
+            width={project.imageWidth}
+            height={project.imageHeight}
             loading="lazy"
+            decoding="async"
+            className="h-44 w-full object-cover sm:h-52"
           />
-        </motion.div>
+        </m.div>
         <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 transition-opacity group-hover:opacity-100 flex items-end p-4">
           <span className="text-white text-xs font-medium backdrop-blur-sm bg-white/10 px-2 py-1 rounded-lg">
             Quick Preview
@@ -53,11 +65,11 @@ function ProjectCard({ project, onHoverImage }) {
       </div>
 
       <div className="p-6 flex flex-col flex-grow">
-        <div className="text-base font-semibold">{project.title}</div>
+        <h2 className="text-base font-semibold">{project.title}</h2>
         <p className="mt-2 text-sm text-[hsl(var(--text-muted))] flex-grow">
           {project.description}
         </p>
-        
+
         <div className="mt-4 flex flex-wrap gap-2">
           {project.tech.map((t) => (
             <TechBadge key={t} label={t} />
@@ -74,21 +86,22 @@ function ProjectCard({ project, onHoverImage }) {
             target="_blank"
             rel="noreferrer"
           >
-            <Github className="h-4 w-4" /> Repo
+            <Github className="h-4 w-4" aria-hidden="true" /> Repo
           </a>
           <a
             className={cn(
-              "flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-[hsl(var(--accent))] px-3 py-2 text-xs font-medium text-white transition hover:opacity-90",
+              "flex-1 inline-flex items-center justify-center gap-2 rounded-xl px-3 py-2 text-xs font-medium text-white transition hover:opacity-90",
             )}
+            style={{ background: "hsl(var(--accent-btn, var(--accent)))" }}
             href={project.demoUrl}
             target="_blank"
             rel="noreferrer"
           >
-            <ExternalLink className="h-4 w-4" /> Demo
+            <ExternalLink className="h-4 w-4" aria-hidden="true" /> Demo
           </a>
         </div>
       </div>
-    </motion.article>
+    </m.article>
   );
 }
 
@@ -108,7 +121,7 @@ export function ProjectsSection() {
       {/* Full-screen (75%) Hover Preview */}
       <AnimatePresence>
         {hoveredImage && (
-          <motion.div
+          <m.div
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.9 }}
@@ -118,12 +131,15 @@ export function ProjectsSection() {
             <div className="absolute inset-0 bg-black/40 backdrop-blur-sm" />
             <div className="relative w-full max-w-[75vw] aspect-video overflow-hidden rounded-3xl border-4 border-white/20 shadow-2xl">
               <img
-                src={hoveredImage}
-                alt="Project preview"
+                src={hoveredImage.src}
+                alt={hoveredImage.alt}
+                width={hoveredImage.width}
+                height={hoveredImage.height}
+                decoding="async"
                 className="w-full h-full object-cover"
               />
             </div>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </SectionShell>

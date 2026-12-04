@@ -9,7 +9,7 @@ export function SkillsSection() {
         {portfolio.skills.map((group, idx) => (
           <MotionReveal key={group.title} delay={idx * 0.03}>
             <div className="surface p-6 sm:p-8">
-              <div className="text-sm font-semibold">{group.title}</div>
+              <h2 className="text-sm font-semibold">{group.title}</h2>
               <div className="mt-6 space-y-5">
                 {group.items.map((s) => (
                   <div key={s.name}>

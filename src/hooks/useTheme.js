@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 
 const colors = [
-  '202 96% 45%', // Blue (Default)
+  '202 96% 38%', // Blue (Default - WCAG AA compliant with white text)
   '0 91% 60%',   // Red
   '24 94% 50%',  // Orange
   '45 93% 47%',  // Yellow
@@ -21,7 +21,9 @@ export function useTheme() {
 
   const [colorIndex, setColorIndex] = useState(() => {
     const savedColorIndex = localStorage.getItem('colorIndex');
-    return savedColorIndex ? parseInt(savedColorIndex, 10) : 0;
+    if (!savedColorIndex) return 0;
+    const parsed = parseInt(savedColorIndex, 10);
+    return Number.isNaN(parsed) || parsed < 0 || parsed >= colors.length ? 0 : parsed;
   });
 
   useEffect(() => {
@@ -31,8 +33,14 @@ export function useTheme() {
   }, [theme]);
 
   useEffect(() => {
-    document.documentElement.style.setProperty('--accent', colors[colorIndex]);
-    localStorage.setItem('colorIndex', colorIndex);
+    if (colorIndex === 0) {
+      document.documentElement.style.removeProperty('--accent');
+      document.documentElement.style.removeProperty('--accent-btn');
+    } else {
+      document.documentElement.style.setProperty('--accent', colors[colorIndex]);
+      document.documentElement.style.setProperty('--accent-btn', colors[colorIndex]);
+    }
+    localStorage.setItem('colorIndex', String(colorIndex));
   }, [colorIndex]);
 
   const toggleTheme = () => {

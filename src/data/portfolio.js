@@ -1,8 +1,13 @@
 import { Github, Mail, Instagram } from "lucide-react";
-import profileImage from "@/assets/profile.jpeg";
-import chambreImage from "@/assets/chambreArtisana.png";
-import universitaireImage from "@/assets/universitaire.png";
-import syndicImage from "@/assets/gestionSyndic.png";
+import profileImage400 from "@/assets/profile-400.webp";
+import profileImage800 from "@/assets/profile-800.webp";
+import profileImageFallback from "@/assets/profile-800.jpg";
+import chambreCardImage from "@/assets/chambreArtisana-card.webp";
+import chambreFullImage from "@/assets/chambreArtisana-full.webp";
+import universitaireCardImage from "@/assets/universitaire-card.webp";
+import universitaireFullImage from "@/assets/universitaire-full.webp";
+import syndicCardImage from "@/assets/gestionSyndic-card.webp";
+import syndicFullImage from "@/assets/gestionSyndic-full.webp";
 
 export const portfolio = {
   name: "Oussama Jdig",
@@ -16,7 +21,10 @@ export const portfolio = {
     { label: "GitHub", href: "https://github.com/oussamajdig7", Icon: Github },
     { label: "Instagram", href: "https://www.instagram.com/4_5fp?igsh=MTd6d3pqcGs0ZDFmNw==", Icon: Instagram },
   ],
-  profileImageSrc: profileImage,
+  profileImageSrc: profileImage400,
+  profileImage400,
+  profileImage800,
+  profileImageFallback,
   bannerImageSrc: "#",
   projects: [
     {
@@ -31,7 +39,12 @@ export const portfolio = {
         "Zustand",
         "Recharts",
       ],
-      imageSrc: syndicImage,
+      imageCardSrc: syndicCardImage,
+      imageSrc: syndicFullImage,
+      imageWidth: 640,
+      imageHeight: 642,
+      fullWidth: 1280,
+      fullHeight: 1285,
       repoUrl: "#",
       demoUrl: "#",
     },
@@ -40,11 +53,15 @@ export const portfolio = {
       description:
         "Plateforme web moderne développée avec Laravel pour la Chambre d'Artisanat. Elle permet aux artisans d'accéder aux actualités, services, et événements de la chambre tout en offrant un portail de communication interactif.",
       tech: ["Laravel 12", "Tailwind CSS 4.0", "MySQL", "Vite"],
-      imageSrc: chambreImage,
+      imageCardSrc: chambreCardImage,
+      imageSrc: chambreFullImage,
+      imageWidth: 640,
+      imageHeight: 309,
+      fullWidth: 1280,
+      fullHeight: 618,
       repoUrl: "https://github.com/oussamajdig7/chambre_artisana",
       demoUrl: "#",
     },
-
     {
       title: "UniPortal - Système Universitaire",
       description:
@@ -57,30 +74,15 @@ export const portfolio = {
         "Filament v3+",
         "Inertia.js",
       ],
-      imageSrc: universitaireImage,
+      imageCardSrc: universitaireCardImage,
+      imageSrc: universitaireFullImage,
+      imageWidth: 640,
+      imageHeight: 312,
+      fullWidth: 1280,
+      fullHeight: 624,
       repoUrl: "https://github.com/alpha-045/univercity_system",
       demoUrl: "#",
     },
-    // {
-    //   title: "Realtime Collaboration",
-    //   description:
-    //     "A lightweight collaboration prototype with presence indicators and smooth UI transitions.",
-    //   tech: ["React", "JavaScript", "Framer Motion"],
-    //   imageSrc:
-    //     "https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=modern%20collaboration%20app%20thumbnail%2C%20presence%20avatars%2C%20chat%20panel%2C%20clean%20minimal%20UI%2C%20teal%20accent%2C%20high%20quality&image_size=landscape_4_3",
-    //   repoUrl: "https://github.com/oussama-jdig/realtime-collab",
-    //   demoUrl: "https://example.com/demo/collab",
-    // },
-    // {
-    //   title: "Portfolio Builder",
-    //   description:
-    //     "A customizable portfolio generator with sections, theming, and exportable templates.",
-    //   tech: ["React", "JavaScript", "Vite", "Tailwind"],
-    //   imageSrc:
-    //     "https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=modern%20portfolio%20website%20thumbnail%2C%20minimal%20layout%2C%20hero%20section%2C%20project%20grid%2C%20soft%20lighting%2C%20clean%20design%2C%20high%20quality&image_size=landscape_4_3",
-    //   repoUrl: "https://github.com/oussama-jdig/portfolio-builder",
-    //   demoUrl: "https://example.com/demo/portfolio",
-    // },
   ],
   skills: [
     {

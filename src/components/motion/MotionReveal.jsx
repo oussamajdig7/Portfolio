@@ -1,4 +1,4 @@
-import { motion, useReducedMotion } from "framer-motion";
+import { m, useReducedMotion } from "framer-motion";
 
 export function MotionReveal({ children, className, delay }) {
   const reduce = useReducedMotion();
@@ -13,7 +13,7 @@ export function MotionReveal({ children, className, delay }) {
   };
 
   return (
-    <motion.div
+    <m.div
       className={className}
       initial="hidden"
       whileInView="show"
@@ -21,6 +21,6 @@ export function MotionReveal({ children, className, delay }) {
       variants={variants}
     >
       {children}
-    </motion.div>
+    </m.div>
   );
 }

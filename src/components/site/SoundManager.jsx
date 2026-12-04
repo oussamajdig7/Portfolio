@@ -1,100 +1,88 @@
-import { useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef } from "react";
 import { useLocation } from "react-router-dom";
 import { useAudioStore } from "@/hooks/useAudio";
+
+const BG_MUSIC_URL = "/audio/43861138-game-of-thrones-211870.mp3";
+const TRANSITION_SOUND = "https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.mp3";
+const CLICK_SOUND = "https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.mp3";
 
 export function SoundManager() {
   const { isMuted } = useAudioStore();
   const location = useLocation();
   const prevPathRef = useRef(location.pathname);
-  
-  // Background Music Ref
   const bgMusicRef = useRef(null);
-  
-  // Initialize audio object once
-  useEffect(() => {
-    const audio = new Audio("/audio/43861138-game-of-thrones-211870.mp3");
-    audio.crossOrigin = "anonymous";
-    audio.loop = true;
-    audio.volume = 0.15;
-    bgMusicRef.current = audio;
+  const hasInteractedRef = useRef(false);
 
-    // cleanup on unmount
+  const playSound = useCallback(
+    (url) => {
+      if (isMuted) return;
+      const audio = new Audio(url);
+      audio.crossOrigin = "anonymous";
+      audio.preload = "none";
+      audio.volume = 0.2;
+      audio.play().catch(() => {});
+    },
+    [isMuted],
+  );
+
+  useEffect(() => {
     return () => {
       if (bgMusicRef.current) {
         bgMusicRef.current.pause();
+        bgMusicRef.current.src = "";
         bgMusicRef.current = null;
       }
     };
   }, []);
 
-  // Sound URLs
-  const transitionSound = "https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.mp3";
-  const clickSound = "https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.mp3";
-
-  const playSound = (url) => {
-    if (isMuted) return;
-    const audio = new Audio(url);
-    audio.crossOrigin = "anonymous";
-    audio.volume = 0.2;
-    audio.play().catch(() => {});
-  };
-
-  // Background Music Effect & Autoplay Fix
+  // Defer loading the 9 MB background track until a real user interaction
   useEffect(() => {
-    const bgMusic = bgMusicRef.current;
-    if (!bgMusic) return;
+    const startOrResumeBgMusic = () => {
+      hasInteractedRef.current = true;
+      if (isMuted) return;
 
-    // Force autoplay attempt
-    bgMusic.autoplay = true;
+      if (!bgMusicRef.current) {
+        const audio = new Audio();
+        audio.preload = "none";
+        audio.crossOrigin = "anonymous";
+        audio.loop = true;
+        audio.volume = 0.15;
+        audio.src = BG_MUSIC_URL;
+        bgMusicRef.current = audio;
+      }
 
-    const attemptPlay = () => {
-      if (!isMuted && bgMusic.paused) {
-        bgMusic.play().then(() => {
-          // Success! Clean up listeners
-          window.removeEventListener("click", attemptPlay);
-          window.removeEventListener("touchstart", attemptPlay);
-          window.removeEventListener("mousedown", attemptPlay);
-          window.removeEventListener("keydown", attemptPlay);
-          window.removeEventListener("scroll", attemptPlay);
-        }).catch((err) => {
-          // Still blocked
-        });
+      if (bgMusicRef.current.paused) {
+        bgMusicRef.current.play().catch(() => {});
       }
     };
 
-    if (!isMuted) {
-      // Try to play immediately (might work in some browsers or if user already interacted)
-      attemptPlay();
-      
-      // Also listen for ANY interaction including scroll
-      window.addEventListener("click", attemptPlay);
-      window.addEventListener("touchstart", attemptPlay);
-      window.addEventListener("mousedown", attemptPlay);
-      window.addEventListener("keydown", attemptPlay);
-      window.addEventListener("scroll", attemptPlay);
-    } else {
-      bgMusic.pause();
+    if (isMuted) {
+      if (bgMusicRef.current) {
+        bgMusicRef.current.pause();
+      }
+      return;
     }
 
+    if (hasInteractedRef.current) {
+      startOrResumeBgMusic();
+    }
+
+    const events = ["click", "touchstart", "mousedown", "keydown"];
+    events.forEach((evt) => window.addEventListener(evt, startOrResumeBgMusic, { passive: true }));
+
     return () => {
-      window.removeEventListener("click", attemptPlay);
-      window.removeEventListener("touchstart", attemptPlay);
-      window.removeEventListener("mousedown", attemptPlay);
-      window.removeEventListener("keydown", attemptPlay);
-      window.removeEventListener("scroll", attemptPlay);
+      events.forEach((evt) => window.removeEventListener(evt, startOrResumeBgMusic));
     };
   }, [isMuted]);
 
   useEffect(() => {
-    // Play transition sound when pathname changes
     if (location.pathname !== prevPathRef.current) {
-      playSound(transitionSound);
+      playSound(TRANSITION_SOUND);
       prevPathRef.current = location.pathname;
     }
-  }, [location.pathname, isMuted]);
+  }, [location.pathname, playSound]);
 
   useEffect(() => {
-    // Global click listener for UI elements
     const handleGlobalClick = (e) => {
       const target = e.target;
       if (
@@ -103,13 +91,13 @@ export function SoundManager() {
         target.closest("a") ||
         target.closest("button")
       ) {
-        playSound(clickSound);
+        playSound(CLICK_SOUND);
       }
     };
 
     window.addEventListener("click", handleGlobalClick);
     return () => window.removeEventListener("click", handleGlobalClick);
-  }, [isMuted]);
+  }, [playSound]);
 
   return null;
 }

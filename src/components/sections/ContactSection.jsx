@@ -27,7 +27,7 @@ export function ContactSection() {
   const onSubmit = async (ev) => {
     ev.preventDefault();
     setShowErrors(true);
-    
+
     if (Object.keys(errors).length > 0) return;
 
     const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID ?? "service_fxhnj2f";
@@ -69,7 +69,7 @@ export function ContactSection() {
       <div className="grid gap-6 lg:grid-cols-2">
         <MotionReveal>
           <div className="surface p-6 sm:p-8">
-            <div className="text-sm font-semibold">Let’s build something</div>
+            <h2 className="text-sm font-semibold">Let’s build something</h2>
             <p className="mt-3 text-sm text-[hsl(var(--text-muted))]">
               Send me a message directly from this form, or reach me via social links.
             </p>
@@ -85,7 +85,7 @@ export function ContactSection() {
                   style={{ borderColor: "hsl(var(--border))" }}
                 >
                   <span className="inline-flex items-center gap-2">
-                    <s.Icon className="h-4 w-4" />
+                    <s.Icon className="h-4 w-4" aria-hidden="true" />
                     {s.label}
                   </span>
                   <span className="text-xs text-[hsl(var(--text-muted))]">Open</span>
@@ -95,6 +95,8 @@ export function ContactSection() {
 
             {submitStatus.type === "success" ? (
               <div
+                role="status"
+                aria-live="polite"
                 className="mt-6 rounded-2xl border bg-white/60 px-4 py-3 text-sm text-[hsl(var(--text-muted))] dark:bg-white/5"
                 style={{ borderColor: "hsl(var(--border))" }}
               >
@@ -102,6 +104,7 @@ export function ContactSection() {
               </div>
             ) : submitStatus.type === "error" ? (
               <div
+                role="alert"
                 className="mt-6 rounded-2xl border bg-white/60 px-4 py-3 text-sm text-[hsl(var(--text-muted))] dark:bg-white/5"
                 style={{ borderColor: "hsl(var(--border))" }}
               >
@@ -116,7 +119,7 @@ export function ContactSection() {
         </MotionReveal>
 
         <MotionReveal delay={0.05}>
-          <form className="surface p-6 sm:p-8" onSubmit={onSubmit}>
+          <form className="surface p-6 sm:p-8" onSubmit={onSubmit} noValidate>
             <div className="grid gap-4">
               <div>
                 <label className="text-sm font-medium" htmlFor="title">
@@ -126,11 +129,17 @@ export function ContactSection() {
                   id="title"
                   value={state.title}
                   onChange={(e) => setState((s) => ({ ...s, title: e.target.value }))}
+                  aria-invalid={Boolean(showErrors && errors.title)}
+                  aria-describedby={showErrors && errors.title ? "title-error" : undefined}
                   className="mt-2 w-full rounded-xl border bg-transparent px-3 py-2 text-sm outline-none focus:ring-2"
                   style={{ borderColor: "hsl(var(--border))", outlineColor: "hsl(var(--accent))" }}
                   placeholder="Hiring / Project / Question..."
                 />
-                {showErrors && errors.title ? <div className="mt-2 text-xs text-red-500">{errors.title}</div> : null}
+                {showErrors && errors.title ? (
+                  <div id="title-error" className="mt-2 text-xs text-red-500">
+                    {errors.title}
+                  </div>
+                ) : null}
               </div>
               <div>
                 <label className="text-sm font-medium" htmlFor="name">
@@ -140,11 +149,17 @@ export function ContactSection() {
                   id="name"
                   value={state.name}
                   onChange={(e) => setState((s) => ({ ...s, name: e.target.value }))}
+                  aria-invalid={Boolean(showErrors && errors.name)}
+                  aria-describedby={showErrors && errors.name ? "name-error" : undefined}
                   className="mt-2 w-full rounded-xl border bg-transparent px-3 py-2 text-sm outline-none focus:ring-2"
                   style={{ borderColor: "hsl(var(--border))", outlineColor: "hsl(var(--accent))" }}
                   placeholder="Jane Doe"
                 />
-                {showErrors && errors.name ? <div className="mt-2 text-xs text-red-500">{errors.name}</div> : null}
+                {showErrors && errors.name ? (
+                  <div id="name-error" className="mt-2 text-xs text-red-500">
+                    {errors.name}
+                  </div>
+                ) : null}
               </div>
               <div>
                 <label className="text-sm font-medium" htmlFor="email">
@@ -155,11 +170,17 @@ export function ContactSection() {
                   type="email"
                   value={state.email}
                   onChange={(e) => setState((s) => ({ ...s, email: e.target.value }))}
+                  aria-invalid={Boolean(showErrors && errors.email)}
+                  aria-describedby={showErrors && errors.email ? "email-error" : undefined}
                   className="mt-2 w-full rounded-xl border bg-transparent px-3 py-2 text-sm outline-none focus:ring-2"
                   style={{ borderColor: "hsl(var(--border))", outlineColor: "hsl(var(--accent))" }}
                   placeholder="jane@example.com"
                 />
-                {showErrors && errors.email ? <div className="mt-2 text-xs text-red-500">{errors.email}</div> : null}
+                {showErrors && errors.email ? (
+                  <div id="email-error" className="mt-2 text-xs text-red-500">
+                    {errors.email}
+                  </div>
+                ) : null}
               </div>
               <div>
                 <label className="text-sm font-medium" htmlFor="message">
@@ -169,12 +190,18 @@ export function ContactSection() {
                   id="message"
                   value={state.message}
                   onChange={(e) => setState((s) => ({ ...s, message: e.target.value }))}
+                  aria-invalid={Boolean(showErrors && errors.message)}
+                  aria-describedby={showErrors && errors.message ? "message-error" : undefined}
                   rows={4}
                   className="mt-2 w-full resize-none rounded-xl border bg-transparent px-3 py-2 text-sm outline-none focus:ring-2"
                   style={{ borderColor: "hsl(var(--border))", outlineColor: "hsl(var(--accent))" }}
                   placeholder="Tell me about your project..."
                 />
-                {showErrors && errors.message ? <div className="mt-2 text-xs text-red-500">{errors.message}</div> : null}
+                {showErrors && errors.message ? (
+                  <div id="message-error" className="mt-2 text-xs text-red-500">
+                    {errors.message}
+                  </div>
+                ) : null}
               </div>
               <button type="submit" className="btn btn-primary mt-2" disabled={isSending}>
                 {isSending ? "Sending..." : "Send Message"}

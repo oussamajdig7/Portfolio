@@ -39,7 +39,7 @@ export function AboutSection() {
 
         <MotionReveal delay={0.05}>
           <div className="surface p-6 sm:p-8">
-            <div className="text-sm font-semibold">Quick facts</div>
+            <h2 className="text-sm font-semibold">Quick facts</h2>
             <div className="mt-4 space-y-3 text-sm text-[hsl(var(--text-muted))]">
               <div className="flex items-center justify-between gap-3">
                 <span>Location</span>

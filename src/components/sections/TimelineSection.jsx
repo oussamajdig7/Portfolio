@@ -6,7 +6,7 @@ function TimelineCard({ item }) {
   return (
     <div className="surface relative p-6 sm:p-8">
       <div className="flex flex-col gap-1">
-        <div className="text-sm font-semibold">{item.title}</div>
+        <h2 className="text-sm font-semibold">{item.title}</h2>
         <div className="text-sm text-[hsl(var(--text-muted))]">
           {item.org} · {item.period}
         </div>

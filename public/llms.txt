@@ -1,0 +1,23 @@
+# Oussama Jdig
+
+> Full Stack Developer based in Agadir, Morocco. Personal portfolio featuring web projects, technical skills, experience timeline, and contact information.
+
+## Pages
+
+- [Home](https://oussamajdig.netlify.app/): Portfolio overview and primary navigation to projects and contact.
+- [About](https://oussamajdig.netlify.app/about): Developer background, focus on React, TypeScript, Laravel, design systems, and quick facts.
+- [Skills](https://oussamajdig.netlify.app/skills): Frontend, Backend, and Tooling proficiency overview.
+- [Projects](https://oussamajdig.netlify.app/projects): Selected Full Stack projects with technology stacks and repository links.
+- [Timeline](https://oussamajdig.netlify.app/timeline): Experience and education timeline (Optiza Work, OFPPT).
+- [Contact](https://oussamajdig.netlify.app/contact): Contact form and social profiles.
+
+## Projects
+
+- **SyndicFlow – Gestion de Syndic Immobilier**: SaaS platform to digitize and automate condominium (copropriété) management built with Laravel 13, React 19, PostgreSQL, Tailwind CSS, Zustand, and Recharts.
+- [Chambre Artisana - Plateforme Web](https://github.com/oussamajdig7/chambre_artisana): Modern web platform built with Laravel 12, Tailwind CSS 4.0, MySQL, and Vite for the Chambre d'Artisanat.
+- [UniPortal - Système Universitaire](https://github.com/alpha-045/univercity_system): University administration management platform built with React, Laravel 12+, Tailwind CSS, PostgreSQL, Filament v3+, and Inertia.js.
+
+## Contact
+
+- Email: jdigoussama7@gmail.com
+- GitHub: https://github.com/oussamajdig7

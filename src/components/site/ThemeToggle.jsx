@@ -10,7 +10,7 @@ export function ThemeToggle({ isDark, onToggle }) {
       style={{ borderColor: "hsl(var(--border))" }}
       aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
     >
-      <Icon className="h-5 w-5" />
+      <Icon className="h-5 w-5" aria-hidden="true" />
     </button>
   );
 }
