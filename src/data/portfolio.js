@@ -13,12 +13,12 @@ export const portfolio = {
   name: "Oussama Jdig",
   title: "Full Stack Developer",
   intro:
-    "I build fast, accessible web experiences with React, JavaScript, and a strong focus on UI polish.",
+    "Full Stack Developer based in Agadir, Morocco. I build fast, accessible web experiences with React, Laravel, PHP, JavaScript, MySQL, and MongoDB.",
   location: "Agadir, Morocco",
   email: "jdigoussama7@gmail.com",
   socials: [
     { label: "Email", href: "mailto:jdigoussama7@gmail.com", Icon: Mail },
-    { label: "GitHub", href: "https://github.com/oussamajdig7", Icon: Github },
+    { label: "GitHub", href: "https://github.com/oussamajdig7", Icon: Github, rel: "me noreferrer" },
     { label: "Instagram", href: "https://www.instagram.com/4_5fp?igsh=MTd6d3pqcGs0ZDFmNw==", Icon: Instagram },
   ],
   profileImageSrc: profileImage400,

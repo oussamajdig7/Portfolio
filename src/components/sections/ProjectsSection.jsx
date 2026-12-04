@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { m, AnimatePresence } from "framer-motion";
 import { ExternalLink, Github } from "lucide-react";
 import { MotionReveal } from "@/components/motion/MotionReveal";
@@ -109,13 +110,30 @@ export function ProjectsSection() {
   const [hoveredImage, setHoveredImage] = useState(null);
 
   return (
-    <SectionShell id="projects" title="Projects" eyebrow="Selected work">
+    <SectionShell
+      id="projects"
+      title={`Projects — ${portfolio.name}`}
+      eyebrow="Selected work"
+      subtitle="Full Stack web applications built with React, Laravel, PHP, MySQL, PostgreSQL, and Tailwind CSS."
+    >
       <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
         {portfolio.projects.map((p, idx) => (
           <MotionReveal key={p.title} delay={idx * 0.03}>
             <ProjectCard project={p} onHoverImage={setHoveredImage} />
           </MotionReveal>
         ))}
+      </div>
+
+      <div className="mt-8 flex flex-wrap gap-3">
+        <Link to="/skills" className="btn btn-secondary">
+          Explore Skills
+        </Link>
+        <Link to="/contact" className="btn btn-primary">
+          Contact {portfolio.name}
+        </Link>
+        <Link to="/timeline" className="btn btn-secondary">
+          View Experience
+        </Link>
       </div>
 
       {/* Full-screen (75%) Hover Preview */}

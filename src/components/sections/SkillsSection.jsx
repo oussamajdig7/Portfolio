@@ -1,10 +1,16 @@
+import { Link } from "react-router-dom";
 import { MotionReveal } from "@/components/motion/MotionReveal";
 import { SectionShell } from "@/components/site/SectionShell";
 import { portfolio } from "@/data/portfolio";
 
 export function SkillsSection() {
   return (
-    <SectionShell id="skills" title="Skills" eyebrow="Toolbox">
+    <SectionShell
+      id="skills"
+      title={`Skills — ${portfolio.name}`}
+      eyebrow="Toolbox"
+      subtitle="Core frontend, backend, and tooling technologies including React, Laravel, PHP, JavaScript, MySQL, and MongoDB."
+    >
       <div className="grid gap-6 lg:grid-cols-3">
         {portfolio.skills.map((group, idx) => (
           <MotionReveal key={group.title} delay={idx * 0.03}>
@@ -36,6 +42,18 @@ export function SkillsSection() {
             </div>
           </MotionReveal>
         ))}
+      </div>
+
+      <div className="mt-8 flex flex-wrap gap-3">
+        <Link to="/projects" className="btn btn-primary">
+          See Projects Using This Stack
+        </Link>
+        <Link to="/about" className="btn btn-secondary">
+          About {portfolio.name}
+        </Link>
+        <Link to="/contact" className="btn btn-secondary">
+          Get in Touch
+        </Link>
       </div>
     </SectionShell>
   );

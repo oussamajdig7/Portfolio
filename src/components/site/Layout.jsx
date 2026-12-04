@@ -9,15 +9,38 @@ import { SoundManager } from "@/components/site/SoundManager";
 import { useTheme } from "@/hooks/useTheme";
 import { useAudioStore } from "@/hooks/useAudio";
 import { portfolio } from "@/data/portfolio";
+import { buildJsonLd, getRouteSeo } from "@/data/seo";
 
-const ROUTE_TITLES = {
-  "/": `${portfolio.name} | ${portfolio.title}`,
-  "/about": `About | ${portfolio.name}`,
-  "/skills": `Skills | ${portfolio.name}`,
-  "/projects": `Projects | ${portfolio.name}`,
-  "/timeline": `Experience | ${portfolio.name}`,
-  "/contact": `Contact | ${portfolio.name}`,
-};
+function setMetaTag(attrName, attrValue, content) {
+  let tag = document.head.querySelector(`meta[${attrName}="${attrValue}"]`);
+  if (!tag) {
+    tag = document.createElement("meta");
+    tag.setAttribute(attrName, attrValue);
+    document.head.appendChild(tag);
+  }
+  tag.setAttribute("content", content);
+}
+
+function setCanonicalLink(href) {
+  let link = document.head.querySelector('link[rel="canonical"]');
+  if (!link) {
+    link = document.createElement("link");
+    link.setAttribute("rel", "canonical");
+    document.head.appendChild(link);
+  }
+  link.setAttribute("href", href);
+}
+
+function setStructuredData(jsonLd) {
+  let script = document.getElementById("structured-data");
+  if (!script) {
+    script = document.createElement("script");
+    script.id = "structured-data";
+    script.type = "application/ld+json";
+    document.head.appendChild(script);
+  }
+  script.textContent = JSON.stringify(jsonLd);
+}
 
 function AnimatedBackground() {
   return (
@@ -57,7 +80,16 @@ export function Layout() {
   );
 
   useEffect(() => {
-    document.title = ROUTE_TITLES[location.pathname] ?? `${portfolio.name} | ${portfolio.title}`;
+    const seo = getRouteSeo(location.pathname);
+    document.title = seo.title;
+    setCanonicalLink(seo.canonical);
+    setMetaTag("name", "description", seo.description);
+    setMetaTag("property", "og:title", seo.title);
+    setMetaTag("property", "og:description", seo.description);
+    setMetaTag("property", "og:url", seo.canonical);
+    setMetaTag("name", "twitter:title", seo.title);
+    setMetaTag("name", "twitter:description", seo.description);
+    setStructuredData(buildJsonLd(location.pathname));
   }, [location.pathname]);
 
   return (

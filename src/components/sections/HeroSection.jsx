@@ -1,8 +1,9 @@
+import { Link } from "react-router-dom";
 import { m, useReducedMotion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { portfolio } from "@/data/portfolio";
 
-export function HeroSection({ onPrimaryCta, onSecondaryCta }) {
+export function HeroSection() {
   const reduce = useReducedMotion();
 
   return (
@@ -35,21 +36,21 @@ export function HeroSection({ onPrimaryCta, onSecondaryCta }) {
                     </m.span>
                   ))}
                 </h1>
-                <p className="mt-3 text-lg text-[hsl(var(--text-muted))] sm:text-xl">
+                <h2 className="mt-3 text-lg font-normal text-[hsl(var(--text-muted))] sm:text-xl">
                   {portfolio.title}
-                </p>
+                </h2>
 
                 <p className="mt-6 max-w-xl text-[hsl(var(--text-muted))]">
                   {portfolio.intro}
                 </p>
 
                 <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                  <button type="button" className="btn btn-primary" onClick={onPrimaryCta}>
+                  <Link to="/projects" className="btn btn-primary">
                     View Projects <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                  </button>
-                  <button type="button" className="btn btn-secondary" onClick={onSecondaryCta}>
+                  </Link>
+                  <Link to="/contact" className="btn btn-secondary">
                     Contact <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                  </button>
+                  </Link>
                 </div>
 
                 <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -58,7 +59,7 @@ export function HeroSection({ onPrimaryCta, onSecondaryCta }) {
                       key={s.label}
                       href={s.href}
                       target={s.href.startsWith("mailto:") ? undefined : "_blank"}
-                      rel={s.href.startsWith("mailto:") ? undefined : "noreferrer"}
+                      rel={s.href.startsWith("mailto:") ? undefined : (s.rel ?? "noreferrer")}
                       className="inline-flex items-center gap-2 rounded-xl border bg-white/60 px-3 py-2 text-sm text-[hsl(var(--text-muted))] transition hover:bg-black/5 hover:text-[hsl(var(--text))] dark:bg-white/5 dark:hover:bg-white/10"
                       style={{ borderColor: "hsl(var(--border))" }}
                     >
@@ -98,7 +99,7 @@ export function HeroSection({ onPrimaryCta, onSecondaryCta }) {
                       />
                       <img
                         src={portfolio.profileImageFallback}
-                        alt="Oussama Jdig portrait"
+                        alt="Oussama Jdig — Full Stack Developer in Agadir, Morocco"
                         width={400}
                         height={532}
                         fetchpriority="high"

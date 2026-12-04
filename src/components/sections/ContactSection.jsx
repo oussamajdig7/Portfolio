@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { Link } from "react-router-dom";
 import emailjs from "@emailjs/browser";
 import { MotionReveal } from "@/components/motion/MotionReveal";
 import { SectionShell } from "@/components/site/SectionShell";
@@ -65,7 +66,12 @@ export function ContactSection() {
   };
 
   return (
-    <SectionShell id="contact" title="Contact" eyebrow="Get in touch">
+    <SectionShell
+      id="contact"
+      title={`Contact ${portfolio.name}`}
+      eyebrow="Get in touch"
+      subtitle={`${portfolio.title} in ${portfolio.location}. Send a message or connect via Email or GitHub.`}
+    >
       <div className="grid gap-6 lg:grid-cols-2">
         <MotionReveal>
           <div className="surface p-6 sm:p-8">
@@ -80,7 +86,7 @@ export function ContactSection() {
                   key={s.label}
                   href={s.href}
                   target={s.href.startsWith("mailto:") ? undefined : "_blank"}
-                  rel={s.href.startsWith("mailto:") ? undefined : "noreferrer"}
+                  rel={s.href.startsWith("mailto:") ? undefined : (s.rel ?? "noreferrer")}
                   className="flex items-center justify-between rounded-2xl border bg-white/60 px-4 py-3 text-sm transition hover:bg-black/5 dark:bg-white/5 dark:hover:bg-white/10"
                   style={{ borderColor: "hsl(var(--border))" }}
                 >
@@ -91,6 +97,15 @@ export function ContactSection() {
                   <span className="text-xs text-[hsl(var(--text-muted))]">Open</span>
                 </a>
               ))}
+            </div>
+
+            <div className="mt-6 flex flex-wrap gap-3 pt-4 border-t" style={{ borderColor: "hsl(var(--border))" }}>
+              <Link to="/projects" className="btn btn-secondary">
+                View Projects
+              </Link>
+              <Link to="/about" className="btn btn-secondary">
+                About {portfolio.name}
+              </Link>
             </div>
 
             {submitStatus.type === "success" ? (

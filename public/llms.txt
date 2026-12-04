@@ -1,12 +1,12 @@
-# Oussama Jdig
+# Oussama Jdig — Full Stack Developer Portfolio
 
-> Full Stack Developer based in Agadir, Morocco. Personal portfolio featuring web projects, technical skills, experience timeline, and contact information.
+> Official portfolio of Oussama Jdig, a Full Stack Developer based in Agadir, Morocco specializing in React, Laravel, PHP, JavaScript, MySQL, and MongoDB.
 
 ## Pages
 
-- [Home](https://oussamajdig.netlify.app/): Portfolio overview and primary navigation to projects and contact.
-- [About](https://oussamajdig.netlify.app/about): Developer background, focus on React, TypeScript, Laravel, design systems, and quick facts.
-- [Skills](https://oussamajdig.netlify.app/skills): Frontend, Backend, and Tooling proficiency overview.
+- [Home](https://oussamajdig.netlify.app/): Portfolio overview for Oussama Jdig, Full Stack Developer in Agadir, Morocco.
+- [About](https://oussamajdig.netlify.app/about): Background and core focus areas of Oussama Jdig across React, Laravel, PHP, JavaScript, MySQL, and MongoDB.
+- [Skills](https://oussamajdig.netlify.app/skills): Frontend, Backend, and Tooling skills overview.
 - [Projects](https://oussamajdig.netlify.app/projects): Selected Full Stack projects with technology stacks and repository links.
 - [Timeline](https://oussamajdig.netlify.app/timeline): Experience and education timeline (Optiza Work, OFPPT).
 - [Contact](https://oussamajdig.netlify.app/contact): Contact form and social profiles.
@@ -21,3 +21,4 @@
 
 - Email: jdigoussama7@gmail.com
 - GitHub: https://github.com/oussamajdig7
+- Portfolio: https://oussamajdig.netlify.app/

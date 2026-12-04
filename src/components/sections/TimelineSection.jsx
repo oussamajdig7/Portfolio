@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { MotionReveal } from "@/components/motion/MotionReveal";
 import { SectionShell } from "@/components/site/SectionShell";
 import { portfolio } from "@/data/portfolio";
@@ -22,7 +23,12 @@ function TimelineCard({ item }) {
 
 export function TimelineSection() {
   return (
-    <SectionShell id="timeline" title="Experience" eyebrow="Timeline">
+    <SectionShell
+      id="timeline"
+      title={`Experience — ${portfolio.name}`}
+      eyebrow="Timeline"
+      subtitle={`Professional internship and technical training as a ${portfolio.title} in Morocco.`}
+    >
       <div className="relative">
         <div
           className="absolute left-4 top-1 hidden h-full w-px sm:block"
@@ -45,6 +51,18 @@ export function TimelineSection() {
             </MotionReveal>
           ))}
         </div>
+      </div>
+
+      <div className="mt-8 flex flex-wrap gap-3">
+        <Link to="/projects" className="btn btn-primary">
+          View Projects
+        </Link>
+        <Link to="/about" className="btn btn-secondary">
+          About {portfolio.name}
+        </Link>
+        <Link to="/contact" className="btn btn-secondary">
+          Contact
+        </Link>
       </div>
     </SectionShell>
   );
