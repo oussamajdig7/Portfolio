@@ -39,7 +39,7 @@ export function AboutSection() {
       <div className="grid gap-8 lg:grid-cols-12">
         <MotionReveal className="lg:col-span-7">
           <div className="arch-card p-6 sm:p-8">
-            <div className="space-y-4 text-base leading-relaxed text-[hsl(var(--text-muted))]">
+            <div className="space-y-4 text-base leading-[1.6] text-[hsl(var(--text-muted))]">
               <p>
                 I’m <span className="font-semibold text-[hsl(var(--text))]">{portfolio.name}</span>, a{" "}
                 {portfolio.title} based in {portfolio.location} who enjoys turning complex problems
@@ -97,7 +97,9 @@ export function AboutSection() {
             <div className="font-mono text-xs uppercase tracking-wider text-[hsl(var(--accent))]">
               Profile Spec
             </div>
-            <h2 className="mt-1 text-lg font-semibold text-[hsl(var(--text))]">Quick facts</h2>
+            <h2 className="mt-1 text-lg font-semibold leading-[1.35] tracking-[-0.015em] text-[hsl(var(--text))] sm:text-xl">
+              Quick facts
+            </h2>
 
             <dl
               className="mt-6 divide-y text-sm"

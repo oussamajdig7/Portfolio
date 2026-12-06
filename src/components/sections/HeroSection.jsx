@@ -34,7 +34,7 @@ export function HeroSection() {
               <span>{portfolio.location}</span>
             </div>
 
-            <h1 className="mt-6 text-4xl font-bold tracking-[-0.035em] text-[hsl(var(--text))] sm:text-5xl lg:text-6xl">
+            <h1 className="mt-6 text-[clamp(2.5rem,5vw,4rem)] font-bold leading-[1.05] tracking-[-0.035em] text-[hsl(var(--text))]">
               {portfolio.name.split(" ").map((word, i, arr) => (
                 <m.span
                   key={word}
@@ -55,12 +55,12 @@ export function HeroSection() {
                 style={{ background: "hsl(var(--accent))" }}
                 aria-hidden="true"
               />
-              <h2 className="font-mono text-sm font-medium uppercase tracking-wider text-[hsl(var(--accent))] sm:text-base">
+              <h2 className="font-mono text-sm font-medium uppercase leading-[1.4] tracking-[0.06em] text-[hsl(var(--accent))] sm:text-base">
                 {portfolio.title}
               </h2>
             </div>
 
-            <p className="mt-6 max-w-[60ch] text-base leading-relaxed text-[hsl(var(--text-muted))] sm:text-lg">
+            <p className="mt-6 max-w-[60ch] text-[1.0625rem] leading-[1.65] text-[hsl(var(--text-muted))]">
               {portfolio.intro}
             </p>
 
@@ -103,7 +103,7 @@ export function HeroSection() {
             <div className="arch-card relative mx-auto max-w-sm overflow-hidden p-3 lg:ml-auto lg:mr-0">
               {/* Top Spec Header */}
               <div
-                className="mb-3 flex items-center justify-between border-b pb-2.5 font-mono text-[11px] uppercase tracking-wider text-[hsl(var(--text-muted))]"
+                className="mb-3 flex items-center justify-between border-b pb-2.5 font-mono text-xs uppercase leading-[1.4] tracking-[0.06em] text-[hsl(var(--text-muted))]"
                 style={{ borderColor: "hsl(var(--border))" }}
               >
                 <span>PROFILE // 01</span>
@@ -135,7 +135,7 @@ export function HeroSection() {
 
               {/* Core Stack Strip */}
               <div className="mt-3 pt-1">
-                <div className="mb-2 font-mono text-[11px] uppercase tracking-wider text-[hsl(var(--text-muted))]">
+                <div className="mb-2 font-mono text-xs uppercase leading-[1.4] tracking-[0.06em] text-[hsl(var(--text-muted))]">
                   Core Stack
                 </div>
                 <div className="flex flex-wrap gap-1.5">
@@ -162,10 +162,10 @@ export function HeroSection() {
                   <span>01 / SELECTED WORK</span>
                   <FolderGit2 className="h-4 w-4 text-[hsl(var(--accent))]" aria-hidden="true" />
                 </div>
-                <h3 className="mt-4 text-lg font-semibold text-[hsl(var(--text))]">
+                <h3 className="mt-4 text-lg font-semibold leading-[1.35] tracking-[-0.015em] text-[hsl(var(--text))] sm:text-xl">
                   {portfolio.projects.length} Full Stack Projects
                 </h3>
-                <p className="mt-2 text-sm text-[hsl(var(--text-muted))]">
+                <p className="mt-2 text-sm leading-[1.6] text-[hsl(var(--text-muted))]">
                   SyndicFlow, Chambre Artisana, and UniPortal built with React, Laravel, and SQL databases.
                 </p>
               </div>
@@ -181,10 +181,10 @@ export function HeroSection() {
                   <span>02 / CAPABILITIES</span>
                   <Code2 className="h-4 w-4 text-[hsl(var(--accent))]" aria-hidden="true" />
                 </div>
-                <h3 className="mt-4 text-lg font-semibold text-[hsl(var(--text))]">
+                <h3 className="mt-4 text-lg font-semibold leading-[1.35] tracking-[-0.015em] text-[hsl(var(--text))] sm:text-xl">
                   Frontend, Backend &amp; Tooling
                 </h3>
-                <p className="mt-2 text-sm text-[hsl(var(--text-muted))]">
+                <p className="mt-2 text-sm leading-[1.6] text-[hsl(var(--text-muted))]">
                   Structured full-stack workflow spanning React, JavaScript, Laravel, PHP, MySQL, PostgreSQL, and MongoDB.
                 </p>
               </div>
@@ -200,10 +200,10 @@ export function HeroSection() {
                   <span>03 / EXPERIENCE</span>
                   <Briefcase className="h-4 w-4 text-[hsl(var(--accent))]" aria-hidden="true" />
                 </div>
-                <h3 className="mt-4 text-lg font-semibold text-[hsl(var(--text))]">
+                <h3 className="mt-4 text-lg font-semibold leading-[1.35] tracking-[-0.015em] text-[hsl(var(--text))] sm:text-xl">
                   Optiza Work &amp; OFPPT
                 </h3>
-                <p className="mt-2 text-sm text-[hsl(var(--text-muted))]">
+                <p className="mt-2 text-sm leading-[1.6] text-[hsl(var(--text-muted))]">
                   Full Stack Developer internship experience and specialized digital development training in Morocco.
                 </p>
               </div>

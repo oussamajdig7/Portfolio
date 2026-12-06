@@ -99,13 +99,13 @@ export function ContactSection() {
       <div className="grid gap-8 lg:grid-cols-12">
         <MotionReveal className="lg:col-span-5">
           <div className="arch-card p-6 sm:p-8">
-            <div className="font-mono text-xs uppercase tracking-wider text-[hsl(var(--accent))]">
+            <div className="font-mono text-xs uppercase leading-[1.4] tracking-[0.06em] text-[hsl(var(--accent))]">
               Direct Channels
             </div>
-            <h2 className="mt-1 text-lg font-semibold text-[hsl(var(--text))]">
+            <h2 className="mt-1 text-lg font-semibold leading-[1.35] tracking-[-0.015em] text-[hsl(var(--text))] sm:text-xl">
               Let’s build something
             </h2>
-            <p className="mt-2.5 text-sm leading-relaxed text-[hsl(var(--text-muted))]">
+            <p className="mt-2.5 text-sm leading-[1.6] text-[hsl(var(--text-muted))]">
               Send a message using the form, copy my email address directly, or reach out via my
               verified profiles.
             </p>
@@ -128,11 +128,15 @@ export function ContactSection() {
                 type="button"
                 onClick={handleCopyEmail}
                 aria-label="Copy email address"
-                className="btn btn-secondary shrink-0 px-2.5 py-1.5 font-mono text-[11px]"
+                className="btn btn-secondary shrink-0 px-2.5 py-1.5 font-mono text-xs"
               >
                 {copied ? (
                   <>
-                    <Check className="h-3.5 w-3.5 text-emerald-500" aria-hidden="true" />
+                    <Check
+                      className="h-3.5 w-3.5"
+                      style={{ color: "hsl(var(--status-ok))" }}
+                      aria-hidden="true"
+                    />
                     Copied
                   </>
                 ) : (
@@ -193,8 +197,11 @@ export function ContactSection() {
             ) : submitStatus.type === "error" ? (
               <div
                 role="alert"
-                className="mt-6 rounded-xl border border-red-500/40 px-4 py-3 text-sm text-[hsl(var(--text-muted))]"
-                style={{ backgroundColor: "hsl(var(--surface-subtle))" }}
+                className="mt-6 rounded-xl border px-4 py-3 text-sm text-[hsl(var(--text-muted))]"
+                style={{
+                  borderColor: "hsl(var(--status-error) / 0.55)",
+                  backgroundColor: "hsl(var(--surface-subtle))",
+                }}
               >
                 {submitStatus.message} Email:{" "}
                 <a
@@ -212,10 +219,10 @@ export function ContactSection() {
         <MotionReveal delay={0.05} className="lg:col-span-7">
           <form className="arch-card p-6 sm:p-8" onSubmit={onSubmit} noValidate>
             <div className="mb-6">
-              <div className="font-mono text-xs uppercase tracking-wider text-[hsl(var(--accent))]">
+              <div className="font-mono text-xs uppercase leading-[1.4] tracking-[0.06em] text-[hsl(var(--accent))]">
                 Message Form
               </div>
-              <h2 className="mt-1 text-lg font-semibold text-[hsl(var(--text))]">
+              <h2 className="mt-1 text-lg font-semibold leading-[1.35] tracking-[-0.015em] text-[hsl(var(--text))] sm:text-xl">
                 Send an inquiry
               </h2>
             </div>
@@ -235,7 +242,11 @@ export function ContactSection() {
                   placeholder="Hiring / Project / Question..."
                 />
                 {showErrors && errors.title ? (
-                  <div id="title-error" className="mt-1.5 text-xs text-red-600 dark:text-red-400">
+                  <div
+                    id="title-error"
+                    className="mt-1.5 text-xs"
+                    style={{ color: "hsl(var(--status-error))" }}
+                  >
                     {errors.title}
                   </div>
                 ) : null}
@@ -256,7 +267,11 @@ export function ContactSection() {
                     placeholder="Jane Doe"
                   />
                   {showErrors && errors.name ? (
-                    <div id="name-error" className="mt-1.5 text-xs text-red-600 dark:text-red-400">
+                    <div
+                      id="name-error"
+                      className="mt-1.5 text-xs"
+                      style={{ color: "hsl(var(--status-error))" }}
+                    >
                       {errors.name}
                     </div>
                   ) : null}
@@ -276,7 +291,11 @@ export function ContactSection() {
                     placeholder="jane@example.com"
                   />
                   {showErrors && errors.email ? (
-                    <div id="email-error" className="mt-1.5 text-xs text-red-600 dark:text-red-400">
+                    <div
+                      id="email-error"
+                      className="mt-1.5 text-xs"
+                      style={{ color: "hsl(var(--status-error))" }}
+                    >
                       {errors.email}
                     </div>
                   ) : null}
@@ -298,7 +317,11 @@ export function ContactSection() {
                   placeholder="Tell me about your project..."
                 />
                 {showErrors && errors.message ? (
-                  <div id="message-error" className="mt-1.5 text-xs text-red-600 dark:text-red-400">
+                  <div
+                    id="message-error"
+                    className="mt-1.5 text-xs"
+                    style={{ color: "hsl(var(--status-error))" }}
+                  >
                     {errors.message}
                   </div>
                 ) : null}

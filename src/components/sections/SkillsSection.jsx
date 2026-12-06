@@ -76,10 +76,10 @@ export function SkillsSection() {
                   style={{ borderColor: "hsl(var(--border))" }}
                 >
                   <div>
-                    <div className="font-mono text-[11px] uppercase tracking-wider text-[hsl(var(--accent))]">
+                    <div className="font-mono text-xs uppercase leading-[1.4] tracking-[0.06em] text-[hsl(var(--accent))]">
                       0{originalIndex + 1} / DOMAIN
                     </div>
-                    <h2 className="mt-1 text-lg font-semibold text-[hsl(var(--text))]">
+                    <h2 className="mt-1 text-lg font-semibold leading-[1.35] tracking-[-0.015em] text-[hsl(var(--text))] sm:text-xl">
                       {group.title}
                     </h2>
                   </div>

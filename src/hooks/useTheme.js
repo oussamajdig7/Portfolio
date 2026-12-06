@@ -9,9 +9,9 @@ export const ACCENT_PRESETS = [
   },
   {
     name: "Emerald",
-    light: "160 84% 28%",
+    light: "160 84% 25%",
     dark: "160 67% 52%",
-    btn: "160 84% 28%",
+    btn: "160 84% 25%",
   },
   {
     name: "Indigo",

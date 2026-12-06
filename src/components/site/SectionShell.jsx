@@ -12,11 +12,11 @@ export function SectionShell({ id, index, title, eyebrow, subtitle, children }) 
               <span>{eyebrow}</span>
             </div>
           ) : null}
-          <h1 className="mt-3 text-3xl font-bold tracking-tight text-[hsl(var(--text))] sm:text-4xl">
+          <h1 className="mt-3 text-3xl font-bold leading-[1.15] tracking-[-0.025em] text-[hsl(var(--text))] sm:text-[2.5rem]">
             {title}
           </h1>
           {subtitle ? (
-            <p className="mt-3 max-w-[65ch] text-base text-[hsl(var(--text-muted))]">
+            <p className="mt-3 max-w-[65ch] text-[1.0625rem] leading-[1.65] text-[hsl(var(--text-muted))]">
               {subtitle}
             </p>
           ) : null}

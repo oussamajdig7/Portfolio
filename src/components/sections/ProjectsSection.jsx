@@ -6,6 +6,9 @@ import { MotionReveal } from "@/components/motion/MotionReveal";
 import { SectionShell } from "@/components/site/SectionShell";
 import { portfolio } from "@/data/portfolio";
 
+const FOCUSABLE_SELECTOR =
+  'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
 function TechBadge({ label }) {
   return <span className="arch-chip">{label}</span>;
 }
@@ -31,13 +34,13 @@ function ProjectActions({ project, onPreview }) {
         </a>
       ) : (
         <span
-          className="inline-flex flex-1 min-w-[120px] items-center justify-center gap-1.5 rounded-xl border px-3 py-2 font-mono text-[11px] text-[hsl(var(--text-muted))]"
+          className="inline-flex flex-1 min-w-[120px] items-center justify-center gap-1.5 rounded-xl border px-3 py-2 font-mono text-xs text-[hsl(var(--text-muted))]"
           style={{
             borderColor: "hsl(var(--border))",
             backgroundColor: "hsl(var(--surface-subtle))",
           }}
         >
-          <Lock className="h-3 w-3" aria-hidden="true" />
+          <Lock className="h-3.5 w-3.5" aria-hidden="true" />
           Private Repo
         </span>
       )}
@@ -81,7 +84,7 @@ function FeaturedProjectCard({ project, onOpenPreview }) {
             type="button"
             onClick={(e) => onOpenPreview(project, e.currentTarget)}
             aria-label={`Open full preview of ${project.title}`}
-            className="group relative block w-full overflow-hidden rounded-xl border text-left focus-visible:outline-none"
+            className="group relative block w-full overflow-hidden rounded-xl border text-left"
             style={{ borderColor: "hsl(var(--border))" }}
           >
             <img
@@ -95,8 +98,8 @@ function FeaturedProjectCard({ project, onOpenPreview }) {
               decoding="async"
               className="aspect-square w-full object-cover object-top transition duration-300 group-hover:scale-[1.02]"
             />
-            <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-lg bg-black/75 px-2.5 py-1 font-mono text-[11px] text-white backdrop-blur-sm">
-              <Eye className="h-3 w-3" aria-hidden="true" />
+            <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-lg bg-black/75 px-2.5 py-1 font-mono text-xs text-white backdrop-blur-sm">
+              <Eye className="h-3.5 w-3.5" aria-hidden="true" />
               Inspect
             </span>
           </button>
@@ -104,14 +107,14 @@ function FeaturedProjectCard({ project, onOpenPreview }) {
 
         <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-6">
           <div>
-            <div className="flex items-center justify-between font-mono text-xs text-[hsl(var(--accent))]">
+            <div className="flex items-center justify-between font-mono text-xs leading-[1.4] tracking-[0.06em] text-[hsl(var(--accent))]">
               <span>01 / FEATURED PROJECT</span>
               <span className="text-[hsl(var(--text-muted))]">SAAS PLATFORM</span>
             </div>
-            <h2 className="mt-4 text-xl font-bold tracking-tight text-[hsl(var(--text))] sm:text-2xl">
+            <h2 className="mt-4 text-xl font-bold leading-[1.25] tracking-[-0.025em] text-[hsl(var(--text))] sm:text-2xl">
               {project.title}
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-[hsl(var(--text-muted))] sm:text-base">
+            <p className="mt-3 text-sm leading-[1.6] text-[hsl(var(--text-muted))]">
               {project.description}
             </p>
 
@@ -149,7 +152,7 @@ function StandardProjectCard({ project, index, onOpenPreview }) {
           <span className="h-2 w-2 rounded-full bg-black/15 dark:bg-white/20" />
           <span className="h-2 w-2 rounded-full bg-black/15 dark:bg-white/20" />
         </div>
-        <span className="font-mono text-[11px] text-[hsl(var(--text-muted))]">
+        <span className="font-mono text-xs text-[hsl(var(--text-muted))]">
           {num} / WEB APP
         </span>
       </div>
@@ -172,17 +175,17 @@ function StandardProjectCard({ project, index, onOpenPreview }) {
           decoding="async"
           className="aspect-[16/9] w-full object-cover object-top transition duration-300 group-hover:scale-[1.03]"
         />
-        <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-lg bg-black/75 px-2.5 py-1 font-mono text-[11px] text-white backdrop-blur-sm">
-          <Eye className="h-3 w-3" aria-hidden="true" />
+        <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-lg bg-black/75 px-2.5 py-1 font-mono text-xs text-white backdrop-blur-sm">
+          <Eye className="h-3.5 w-3.5" aria-hidden="true" />
           Inspect
         </span>
       </button>
 
       <div className="flex flex-grow flex-col p-6">
-        <h2 className="text-lg font-semibold tracking-tight text-[hsl(var(--text))]">
+        <h2 className="text-lg font-semibold leading-[1.35] tracking-[-0.015em] text-[hsl(var(--text))] sm:text-xl">
           {project.title}
         </h2>
-        <p className="mt-2.5 flex-grow text-sm leading-relaxed text-[hsl(var(--text-muted))]">
+        <p className="mt-2.5 flex-grow text-sm leading-[1.6] text-[hsl(var(--text-muted))]">
           {project.description}
         </p>
 
@@ -205,35 +208,80 @@ export function ProjectsSection() {
   const [previewProject, setPreviewProject] = useState(null);
   const triggerRef = useRef(null);
   const closeBtnRef = useRef(null);
+  const dialogRef = useRef(null);
+  const backgroundRef = useRef(null);
   const reduce = useReducedMotion();
 
   const [featured, ...restProjects] = portfolio.projects;
 
   const openPreview = (project, triggerEl) => {
-    triggerRef.current = triggerEl;
+    triggerRef.current = triggerEl ?? document.activeElement;
     setPreviewProject(project);
   };
 
   const closePreview = () => {
     setPreviewProject(null);
-    triggerRef.current?.focus();
   };
 
   useEffect(() => {
     if (!previewProject) return;
+
+    const savedTrigger = triggerRef.current;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+
+    const inertTargets = [
+      document.querySelector("header"),
+      document.querySelector("footer"),
+      document.querySelector('[aria-label="Scroll to top"]'),
+      backgroundRef.current,
+    ].filter(Boolean);
+
+    inertTargets.forEach((el) => {
+      el.inert = true;
+    });
+
     closeBtnRef.current?.focus();
+
     const onKeyDown = (e) => {
       if (e.key === "Escape") {
+        e.preventDefault();
         setPreviewProject(null);
-        triggerRef.current?.focus();
+        return;
+      }
+
+      if (e.key === "Tab" && dialogRef.current) {
+        const focusables = Array.from(dialogRef.current.querySelectorAll(FOCUSABLE_SELECTOR));
+        if (focusables.length === 0) {
+          e.preventDefault();
+          return;
+        }
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+
+        if (e.shiftKey) {
+          if (document.activeElement === first || !dialogRef.current.contains(document.activeElement)) {
+            e.preventDefault();
+            last.focus();
+          }
+        } else if (document.activeElement === last || !dialogRef.current.contains(document.activeElement)) {
+          e.preventDefault();
+          first.focus();
+        }
       }
     };
+
     window.addEventListener("keydown", onKeyDown);
+
     return () => {
-      document.body.style.overflow = prevOverflow;
       window.removeEventListener("keydown", onKeyDown);
+      document.body.style.overflow = prevOverflow;
+      inertTargets.forEach((el) => {
+        el.inert = false;
+      });
+      if (savedTrigger && typeof savedTrigger.focus === "function") {
+        window.requestAnimationFrame(() => savedTrigger.focus());
+      }
     };
   }, [previewProject]);
 
@@ -245,42 +293,45 @@ export function ProjectsSection() {
       eyebrow="Selected work"
       subtitle="Full Stack web applications built with React, Laravel, PHP, MySQL, PostgreSQL, and Tailwind CSS."
     >
-      <div className="space-y-8">
-        {featured ? (
-          <MotionReveal>
-            <FeaturedProjectCard project={featured} onOpenPreview={openPreview} />
-          </MotionReveal>
-        ) : null}
-
-        <div className="grid gap-6 md:grid-cols-2">
-          {restProjects.map((p, idx) => (
-            <MotionReveal key={p.title} delay={idx * 0.05}>
-              <StandardProjectCard
-                project={p}
-                index={idx + 1}
-                onOpenPreview={openPreview}
-              />
+      <div ref={backgroundRef}>
+        <div className="space-y-8">
+          {featured ? (
+            <MotionReveal>
+              <FeaturedProjectCard project={featured} onOpenPreview={openPreview} />
             </MotionReveal>
-          ))}
-        </div>
-      </div>
+          ) : null}
 
-      <div className="mt-10 flex flex-wrap gap-3">
-        <Link to="/skills" className="btn btn-secondary">
-          Explore Skills
-        </Link>
-        <Link to="/contact" className="btn btn-primary">
-          Contact {portfolio.name} <ArrowRight className="h-4 w-4" aria-hidden="true" />
-        </Link>
-        <Link to="/timeline" className="btn btn-secondary">
-          View Experience
-        </Link>
+          <div className="grid gap-6 md:grid-cols-2">
+            {restProjects.map((p, idx) => (
+              <MotionReveal key={p.title} delay={idx * 0.05}>
+                <StandardProjectCard
+                  project={p}
+                  index={idx + 1}
+                  onOpenPreview={openPreview}
+                />
+              </MotionReveal>
+            ))}
+          </div>
+        </div>
+
+        <div className="mt-10 flex flex-wrap gap-3">
+          <Link to="/skills" className="btn btn-secondary">
+            Explore Skills
+          </Link>
+          <Link to="/contact" className="btn btn-primary">
+            Contact {portfolio.name} <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+          <Link to="/timeline" className="btn btn-secondary">
+            View Experience
+          </Link>
+        </div>
       </div>
 
       {/* Accessible Interactive Preview Modal */}
       <AnimatePresence>
         {previewProject ? (
           <m.div
+            ref={dialogRef}
             role="dialog"
             aria-modal="true"
             aria-labelledby="preview-modal-title"
@@ -307,7 +358,7 @@ export function ProjectsSection() {
                 style={{ borderColor: "hsl(var(--border))" }}
               >
                 <div>
-                  <div className="font-mono text-[11px] uppercase tracking-wider text-[hsl(var(--text-muted))]">
+                  <div className="font-mono text-xs uppercase leading-[1.4] tracking-[0.06em] text-[hsl(var(--text-muted))]">
                     Project Preview
                   </div>
                   <h3 id="preview-modal-title" className="text-sm font-semibold text-[hsl(var(--text))] sm:text-base">

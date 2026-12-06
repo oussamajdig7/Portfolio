@@ -21,7 +21,7 @@ export function Footer() {
           <div className="md:col-span-5">
             <div className="flex items-center gap-2.5">
               <span
-                className="inline-flex h-7 w-7 items-center justify-center rounded-md font-mono text-[11px] font-semibold text-white"
+                className="inline-flex h-7 w-7 items-center justify-center rounded-lg font-mono text-xs font-semibold text-white"
                 style={{ background: "hsl(var(--accent-btn, var(--accent)))" }}
                 aria-hidden="true"
               >
@@ -31,7 +31,7 @@ export function Footer() {
                 {portfolio.name}
               </span>
             </div>
-            <p className="mt-3 max-w-sm text-sm text-[hsl(var(--text-muted))]">
+            <p className="mt-3 max-w-sm text-sm leading-[1.6] text-[hsl(var(--text-muted))]">
               {portfolio.title} based in {portfolio.location}. Building fast, accessible web
               applications with React, Laravel, PHP, MySQL, and MongoDB.
             </p>

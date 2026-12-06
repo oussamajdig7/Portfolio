@@ -23,10 +23,12 @@ function TimelineCard({ item, index }) {
             <Icon className="h-4 w-4" />
           </span>
           <div>
-            <div className="font-mono text-[11px] uppercase tracking-wider text-[hsl(var(--text-muted))]">
+            <div className="font-mono text-xs uppercase leading-[1.4] tracking-[0.06em] text-[hsl(var(--text-muted))]">
               0{index + 1} / {isWork ? "EXPERIENCE" : "EDUCATION"}
             </div>
-            <h2 className="mt-1 text-lg font-semibold text-[hsl(var(--text))]">{item.title}</h2>
+            <h2 className="mt-1 text-lg font-semibold leading-[1.35] tracking-[-0.015em] text-[hsl(var(--text))] sm:text-xl">
+              {item.title}
+            </h2>
             <div className="mt-0.5 text-sm font-medium text-[hsl(var(--accent))]">{item.org}</div>
           </div>
         </div>
@@ -34,7 +36,7 @@ function TimelineCard({ item, index }) {
         <span className="arch-chip self-start tabular-nums">{item.period}</span>
       </div>
 
-      <ul className="mt-5 space-y-2.5 border-t pt-5 text-sm leading-relaxed text-[hsl(var(--text-muted))]" style={{ borderColor: "hsl(var(--border))" }}>
+      <ul className="mt-5 space-y-2.5 border-t pt-5 text-sm leading-[1.6] text-[hsl(var(--text-muted))]" style={{ borderColor: "hsl(var(--border))" }}>
         {item.bullets.map((b) => (
           <li key={b} className="flex items-start gap-2.5">
             <span
