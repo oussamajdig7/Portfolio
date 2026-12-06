@@ -7,7 +7,7 @@ export function ScrollToTop() {
   const reduce = useReducedMotion();
 
   useEffect(() => {
-    const onScroll = () => setShow(window.scrollY > 700);
+    const onScroll = () => setShow(window.scrollY > 500);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -18,16 +18,15 @@ export function ScrollToTop() {
       {show ? (
         <m.button
           type="button"
-          className="fixed bottom-6 right-6 z-50 inline-flex h-11 w-11 items-center justify-center rounded-2xl border bg-white/70 shadow-sm backdrop-blur transition hover:shadow-md dark:bg-white/5"
-          style={{ borderColor: "hsl(var(--border))" }}
+          className="btn-icon fixed bottom-6 right-6 z-50 h-11 w-11 rounded-xl shadow-md"
           aria-label="Scroll to top"
-          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          onClick={() => window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" })}
           initial={reduce ? { opacity: 0 } : { opacity: 0, y: 10 }}
           animate={reduce ? { opacity: 1 } : { opacity: 1, y: 0 }}
           exit={reduce ? { opacity: 0 } : { opacity: 0, y: 10 }}
           transition={{ duration: 0.2 }}
         >
-          <ArrowUp className="h-5 w-5" aria-hidden="true" />
+          <ArrowUp className="h-4 w-4" aria-hidden="true" />
         </m.button>
       ) : null}
     </AnimatePresence>

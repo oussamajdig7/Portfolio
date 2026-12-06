@@ -1,5 +1,5 @@
-import { useMemo, useState } from "react";
-import { Menu, X, Volume2, VolumeX, Palette } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Menu, X, Volume2, VolumeX } from "lucide-react";
 import { NavLink, Link } from "react-router-dom";
 import { cn } from "@/lib/utils";
 import { ThemeToggle } from "@/components/site/ThemeToggle";
@@ -10,42 +10,80 @@ export function Navbar({
   isDark,
   onToggleTheme,
   nextColor,
+  accentName,
   isMuted,
   onToggleMute,
 }) {
   const [open, setOpen] = useState(false);
+  const toggleBtnRef = useRef(null);
   const ordered = useMemo(() => items, [items]);
 
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        toggleBtnRef.current?.focus();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [open]);
+
   return (
-    <header className="sticky top-0 z-50">
-      <div className="container mx-auto container-px">
-        <div
-          className="mt-4 flex items-center justify-between gap-3 rounded-2xl border bg-white/70 px-3 py-3 shadow-sm backdrop-blur dark:bg-white/5"
-          style={{ borderColor: "hsl(var(--border))" }}
-        >
+    <header
+      className="sticky top-0 z-50 border-b backdrop-blur-md"
+      style={{
+        borderColor: "hsl(var(--border))",
+        backgroundColor: "hsl(var(--bg) / 0.85)",
+      }}
+    >
+      <div className="mx-auto max-w-6xl container-px">
+        <div className="flex h-16 items-center justify-between gap-4">
           <Link
             to="/"
-            className="rounded-xl px-3 py-2 text-sm font-semibold tracking-tight hover:bg-black/5 dark:hover:bg-white/10"
+            className="inline-flex items-center gap-2.5 rounded-lg py-1 pr-2 transition hover:opacity-85"
             onClick={() => setOpen(false)}
           >
-            {brand}
+            <span
+              className="inline-flex h-8 w-8 items-center justify-center rounded-lg font-mono text-xs font-semibold text-white shadow-sm"
+              style={{ background: "hsl(var(--accent-btn, var(--accent)))" }}
+              aria-hidden="true"
+            >
+              &lt;/&gt;
+            </span>
+            <span className="text-sm font-semibold tracking-tight text-[hsl(var(--text))]">
+              {brand}
+            </span>
           </Link>
 
-          <nav className="hidden items-center gap-1 md:flex" aria-label="Section navigation">
+          <nav className="hidden items-center gap-1 md:flex" aria-label="Primary navigation">
             {ordered.map((it) => (
               <NavLink
                 key={it.id}
                 to={it.id}
+                end={it.id === "/"}
                 className={({ isActive }) =>
                   cn(
-                    "rounded-xl px-3 py-2 text-sm transition",
+                    "relative rounded-lg px-3 py-1.5 text-sm transition",
                     isActive
-                      ? "bg-black/5 font-medium dark:bg-white/10"
-                      : "text-[hsl(var(--text-muted))] hover:bg-black/5 hover:text-[hsl(var(--text))] dark:hover:bg-white/10",
+                      ? "bg-[hsl(var(--surface-subtle))] font-medium text-[hsl(var(--text))]"
+                      : "text-[hsl(var(--text-muted))] hover:bg-[hsl(var(--surface-subtle)/0.6)] hover:text-[hsl(var(--text))]",
                   )
                 }
               >
-                {it.label}
+                {({ isActive }) => (
+                  <span className="inline-flex items-center gap-1.5">
+                    {isActive ? (
+                      <span
+                        className="h-1.5 w-1.5 rounded-full"
+                        style={{ background: "hsl(var(--accent))" }}
+                        aria-hidden="true"
+                      />
+                    ) : null}
+                    {it.label}
+                  </span>
+                )}
               </NavLink>
             ))}
           </nav>
@@ -53,75 +91,77 @@ export function Navbar({
           <div className="flex items-center gap-2">
             <button
               type="button"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-xl border transition hover:bg-black/5 dark:hover:bg-white/10"
-              style={{
-                borderColor: "hsl(var(--border))",
-                background: "linear-gradient(45deg, #ff0000, #ff7f00, #ffff00, #00ff00, #0000ff, #4b0082, #8b00ff)",
-                backgroundSize: "200% 200%",
-              }}
-              aria-label="Change theme color"
+              className="btn-icon"
+              aria-label={`Change theme accent (current: ${accentName})`}
+              title={`Accent: ${accentName}`}
               onClick={nextColor}
             >
-              <Palette className="h-5 w-5 text-white mix-blend-difference" aria-hidden="true" />
+              <span
+                className="h-4 w-4 rounded-full border border-black/15 dark:border-white/25"
+                style={{ background: "hsl(var(--accent))" }}
+                aria-hidden="true"
+              />
             </button>
             <button
               type="button"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-xl border transition hover:bg-black/5 dark:hover:bg-white/10"
-              style={{ borderColor: "hsl(var(--border))" }}
-              aria-label={isMuted ? "Unmute" : "Mute"}
+              className="btn-icon"
+              aria-label={isMuted ? "Unmute sound effects" : "Mute sound effects"}
+              title={isMuted ? "Unmute" : "Mute"}
               onClick={onToggleMute}
             >
               {isMuted ? (
-                <VolumeX className="h-5 w-5" aria-hidden="true" />
+                <VolumeX className="h-4 w-4" aria-hidden="true" />
               ) : (
-                <Volume2 className="h-5 w-5" aria-hidden="true" />
+                <Volume2 className="h-4 w-4" aria-hidden="true" />
               )}
             </button>
             <ThemeToggle isDark={isDark} onToggle={onToggleTheme} />
             <button
+              ref={toggleBtnRef}
               type="button"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-xl border transition hover:bg-black/5 dark:hover:bg-white/10 md:hidden"
-              style={{ borderColor: "hsl(var(--border))" }}
-              aria-label={open ? "Close menu" : "Open menu"}
+              className="btn-icon md:hidden"
+              aria-label={open ? "Close navigation menu" : "Open navigation menu"}
               aria-expanded={open}
               aria-controls="mobile-nav-menu"
               onClick={() => setOpen((v) => !v)}
             >
-              {open ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
+              {open ? <X className="h-4 w-4" aria-hidden="true" /> : <Menu className="h-4 w-4" aria-hidden="true" />}
             </button>
           </div>
         </div>
 
-        <div
-          id="mobile-nav-menu"
-          className={cn(
-            "overflow-hidden transition-[max-height] md:hidden",
-            open ? "max-h-96" : "max-h-0",
-          )}
-        >
-          <div
-            className="mt-2 rounded-2xl border bg-white/70 p-2 shadow-sm backdrop-blur dark:bg-white/5"
+        {open ? (
+          <nav
+            id="mobile-nav-menu"
+            aria-label="Mobile navigation"
+            className="border-t py-3 md:hidden"
             style={{ borderColor: "hsl(var(--border))" }}
           >
-            {ordered.map((it) => (
-              <NavLink
-                key={it.id}
-                to={it.id}
-                onClick={() => setOpen(false)}
-                className={({ isActive }) =>
-                  cn(
-                    "flex w-full items-center justify-between rounded-xl px-3 py-3 text-left text-sm transition",
-                    isActive
-                      ? "bg-black/5 font-medium dark:bg-white/10"
-                      : "text-[hsl(var(--text-muted))] hover:bg-black/5 hover:text-[hsl(var(--text))] dark:hover:bg-white/10",
-                  )
-                }
-              >
-                {it.label}
-              </NavLink>
-            ))}
-          </div>
-        </div>
+            <div className="grid gap-1">
+              {ordered.map((it, idx) => (
+                <NavLink
+                  key={it.id}
+                  to={it.id}
+                  end={it.id === "/"}
+                  onClick={() => setOpen(false)}
+                  className={({ isActive }) =>
+                    cn(
+                      "flex items-center justify-between rounded-xl px-3 py-2.5 text-sm transition",
+                      isActive
+                        ? "bg-[hsl(var(--surface-subtle))] font-medium text-[hsl(var(--text))]"
+                        : "text-[hsl(var(--text-muted))] hover:bg-[hsl(var(--surface-subtle)/0.6)] hover:text-[hsl(var(--text))]",
+                    )
+                  }
+                >
+                  <span>{it.label}</span>
+                  <span className="font-mono text-xs text-[hsl(var(--text-muted))]">
+                    0{idx + 1}
+                  </span>
+                </NavLink>
+              ))}
+            </div>
+          </nav>
+        ) : null}
       </div>
     </header>
   );
